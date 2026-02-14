@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day Mom ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff85a2);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: white;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); }
+    100% { transform: translateY(-10vh) scale(1.5); }
+}
+
+/* Main Box */
+.container {
+    position: relative;
+    top: 15vh;
+    z-index: 10;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 55px;
+    margin-bottom: 10px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 25px #fff, 0 0 50px #ff007f; }
+}
+
+p {
+    font-size: 22px;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 30px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-love {
+    background: white;
+    color: #ff007f;
+}
+
+.btn-love:hover {
+    transform: scale(1.2) rotate(-3deg);
+    box-shadow: 0 0 20px white;
+}
+
+.btn-surprise {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-surprise:hover {
+    background: white;
+    color: #ff007f;
+    transform: scale(1.2) rotate(3deg);
+}
+
+/* Popup Card */
+.card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    color: #ff007f;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    transition: 0.4s ease;
+    z-index: 20;
+    width: 80%;
+    max-width: 450px;
+}
+
+.card.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.close {
+    margin-top: 20px;
+    background: #ff007f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day 💖</h1>
+    <h2>Dear Punam 👑</h2>
+
+    <p id="message"></p>
+
+    <button class="btn btn-love" onclick="showLove()">How Much I Love You ❤️</button>
+    <button class="btn btn-surprise" onclick="openCard()">Open Special Surprise 🎁</button>
+</div>
+
+<div class="card" id="card">
+    <h2>You Are My First Love ❤️</h2>
+    <p>
+        No matter how big I grow, I will always need your guidance,
+        your warmth, and your love.
+        Thank you for every sacrifice you made for me.
+        I am proud to be your child.
+        I love you forever, Mom.
+    </p>
+    <div class="close" onclick="closeCard()">Close</div>
+</div>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Emotional typewriter
+const text = "Mom, you are my first teacher, my biggest supporter, and the strongest person I know. Every hug from you feels like home. Every word from you gives me strength. I may not say it every day, but I am grateful for you every single moment. ❤️";
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+typeWriter();
+
+function showLove() {
+    alert("My love for you is infinite, Mom 💕");
+}
+
+function openCard() {
+    document.getElementById("card").classList.add("show");
+}
+
+function closeCard() {
+    document.getElementById("card").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
